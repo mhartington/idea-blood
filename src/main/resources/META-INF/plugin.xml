@@ -1,22 +1,36 @@
-<idea-plugin>
+<idea-plugin url="https://github.com/mhartington/idea-blood">
     <id>dev.mhartington.blood</id>
     <name>Blood</name>
     <vendor email="mikehartington@gmail.com" url="https://github.com/mhartington">Mike Hartington</vendor>
     <description><![CDATA[
-        <p>Unofficial editor support for the <a href="https://github.com/anomalyco/blood">Blood</a> programming language.</p>
+        <p>Unofficial editor support for <a href="https://github.com/anomalyco/blood">Blood</a>, a self-hosting systems
+        programming language.</p>
+        <h3>Features</h3>
         <ul>
-            <li>Syntax highlighting, including nested string interpolation, with configurable colors</li>
-            <li>Comment toggling, brace matching, auto-closing quotes, indentation and folding</li>
-            <li>A <b>New &gt; Blood File</b> action</li>
-            <li>Diagnostics, hover and navigation through <code>blood lsp</code>, when the Blood toolchain is installed
-                and the IDE supports language servers</li>
+            <li>Syntax highlighting for <code>.blood</code> files, including nested string interpolation</li>
+            <li>Colors you can change in <i>Settings | Editor | Color Scheme | Blood</i></li>
+            <li>Comment toggling, brace matching, auto-closing quotes, indentation and code folding</li>
+            <li>A <i>New | Blood File</i> action that fills in the package's namespace</li>
+            <li>Error highlighting, hover information and navigation through the Blood language server</li>
         </ul>
-        <p>Blood is in early development, and its syntax may change. This plugin isn't affiliated with or endorsed by
-        the authors of Blood.</p>
+        <h3>Setting up the language server</h3>
+        <p>Install the <a href="https://github.com/anomalyco/blood">Blood toolchain</a> and open a trusted project. The plugin
+        finds <code>blood</code> on your <code>PATH</code> or in its default install folder, and starts
+        <code>blood lsp</code> by itself. This needs an IDE with language server support. Everything else works without
+        the toolchain.</p>
+        <h3>Feedback</h3>
+        <p>Report problems and ideas on <a href="https://github.com/mhartington/idea-blood/issues">GitHub</a>. Blood is in
+        early development, so its syntax may change between releases.</p>
+        <p>This plugin isn't affiliated with or endorsed by the authors of Blood.</p>
     ]]></description>
     <change-notes><![CDATA[
-        <p>First release: syntax highlighting, editing support, and diagnostics, hover and navigation through
-        <code>blood lsp</code>.</p>
+        <p>First release:</p>
+        <ul>
+            <li>Syntax highlighting with configurable colors</li>
+            <li>Comment toggling, brace matching, auto-closing quotes, indentation and code folding</li>
+            <li><i>New | Blood File</i> action</li>
+            <li>Errors, hover information and navigation through <code>blood lsp</code></li>
+        </ul>
     ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
