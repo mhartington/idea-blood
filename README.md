@@ -36,7 +36,17 @@ The plugin looks for `blood` on your `PATH`, then in the folders its installers 
 
 4. **First release:** run `./gradlew signPlugin` and upload the `-signed.zip` by hand. **After that:** run `./gradlew publishPlugin`.
 
-JetBrains explains how to create the key in [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html).
+Check that `signPlugin` isn't reported as `SKIPPED`: that means a variable was empty, and there is no signed ZIP.
+
+To create the signing key once, outside the repository (it asks for a password):
+
+```sh
+mkdir -p -m 700 ~/.blood-plugin-signing
+openssl req -x509 -newkey rsa:4096 -days 3650 -subj "/CN=Mike Hartington" \
+  -keyout ~/.blood-plugin-signing/private.pem -out ~/.blood-plugin-signing/chain.crt
+```
+
+Back up that folder and the password. More in [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html).
 
 ## License
 
