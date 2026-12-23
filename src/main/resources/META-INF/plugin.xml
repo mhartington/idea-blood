@@ -1,12 +1,23 @@
 <idea-plugin>
     <id>dev.mhartington.blood</id>
     <name>Blood</name>
-    <vendor>Mike Hartington</vendor>
+    <vendor email="mikehartington@gmail.com" url="https://github.com/mhartington">Mike Hartington</vendor>
     <description><![CDATA[
-        Language support for the <a href="https://github.com/anomalyco/blood">Blood</a> programming language:
-        syntax highlighting, brace and quote handling, folding, indentation, and diagnostics and navigation
-        through <code>blood lsp</code> when the toolchain is installed.
+        <p>Unofficial editor support for the <a href="https://github.com/anomalyco/blood">Blood</a> programming language.</p>
+        <ul>
+            <li>Syntax highlighting, including nested string interpolation, with configurable colors</li>
+            <li>Comment toggling, brace matching, auto-closing quotes, indentation and folding</li>
+            <li>A <b>New &gt; Blood File</b> action</li>
+            <li>Diagnostics, hover and navigation through <code>blood lsp</code>, when the Blood toolchain is installed
+                and the IDE supports language servers</li>
+        </ul>
+        <p>Blood is in early development, and its syntax may change. This plugin isn't affiliated with or endorsed by
+        the authors of Blood.</p>
     ]]></description>
+    <change-notes><![CDATA[
+        <p>First release: syntax highlighting, editing support, and diagnostics, hover and navigation through
+        <code>blood lsp</code>.</p>
+    ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lang</depends>

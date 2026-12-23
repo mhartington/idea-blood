@@ -3,3 +3,7 @@
 .intellijPlatform/
 build/
 out/
+
+# Signing material
+*.pem
+*.crt

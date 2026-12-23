@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -20,6 +21,8 @@ dependencies {
     intellijPlatform {
         intellijIdea("2025.3.6.4")
         testFramework(TestFrameworkType.Platform)
+        pluginVerifier()
+        zipSigner()
     }
     testImplementation("junit:junit:4.13.2")
 }
@@ -40,6 +43,24 @@ intellijPlatform {
             sinceBuild = "253"
             untilBuild = provider { null }
         }
+    }
+    pluginVerification {
+        ides {
+            // The oldest supported IDE and the newest release.
+            create(IntelliJPlatformType.IntellijIdea, "2025.3.6.4")
+            create(IntelliJPlatformType.IntellijIdea, "2026.3.2")
+            // -PverifyIde="/path/to/IntelliJ IDEA.app" adds an installed one, such as an EAP.
+            providers.gradleProperty("verifyIde").orNull?.let { local(file(it)) }
+        }
+    }
+    // Without these variables `signPlugin` is skipped. See "Releasing" in README.md.
+    signing {
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("PRIVATE_KEY")
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
     }
 }
 
