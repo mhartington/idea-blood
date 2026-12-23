@@ -1,0 +1,75 @@
+/// One section per thing the plugin highlights. Each comment says what you should see.
+namespace shop.highlighting
+
+// --- Comments: this line is an ordinary comment; `///` lines use the doc comment color.
+
+// --- Attributes: `@derive` and `@inline` have the attribute color.
+@derive(Copy, Eq)
+pub enum Shape {
+    Dot
+    Square(u64)
+}
+
+// --- Names: `LIMIT` is a constant, `Shape` a type, `area` a function declaration.
+const LIMIT: u64 = 0xFF
+
+@inline
+pub fn area(s: Shape) -> u64 {
+    match s {
+        .Dot => 0 // `.Dot` and `.Square` have the enum variant color
+        .Square(n) => n * n
+    }
+}
+
+// --- Numbers: every literal is one number; `..` in a range is an operator.
+pub fn numbers() -> u64 {
+    let pair: (u64, (u64, u64)) = (1, (2, 3))
+    let ratio: f64 = 1.5e-3
+    let sum: u64 = 0b1010 + 0o17 + 1_000 + pair.1.0
+    for i in 0..3 { sum += i }
+    if ratio < 1.0_f64 { sum } else { LIMIT }
+}
+
+// --- Strings: escapes, `$name` and `${...}` stand out; code inside `${...}` looks like code.
+pub fn strings(name: str) -> Vec<str> {
+    [
+        "tab\t quote\" unicode \u{1F600}",
+        "hello $name, area ${area(.Square(3))}, price $$5",
+        "nested ${"inner ${name.len() + 1}"} done",
+        r#"raw: "quotes", \n and ${name} are plain text"#,
+        """
+        A block string for $name.
+        It has "quotes" and ${name.len() * 2}.
+        """,
+    ]
+}
+
+pub fn quote_byte() -> u8 { '\'' }
+
+// --- Words that are keywords only in some places. Here `from`, `scope`, `all` and `default` are names.
+pub fn names(from: u64, scope: u64, all: bool) -> u64 {
+    let default = if all { from } else { scope }
+    if default <= from { default } else { from - scope }
+}
+
+// --- The same kind of words as keywords: `from`, `in` and `is`.
+pub fn longest(xs: [str]) -> view str from { xs } requires xs.len() > 0 {
+    let best: u64 = 0
+    for i in 0..xs.len() {
+        if xs[i].len() > xs[best].len() { best = i }
+    }
+    xs[best]
+}
+
+pub fn is_dot(s: Shape) -> bool { s is .Dot }
+
+test "everything above is real Blood" {
+    assert area(.Square(3)) == 9
+    assert numbers() == 10 + 15 + 1_000 + 2 + 3
+    assert strings("Ada")[1] == "hello Ada, area 9, price $$5"
+    assert strings("Ada")[2] == "nested inner 4 done"
+    assert quote_byte() == 39
+    assert names(4, 2, true) == 4
+    assert longest(["a", "abc", "ab"]) == "abc"
+    assert is_dot(.Dot)
+}

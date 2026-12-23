@@ -1,0 +1,17 @@
+namespace shop
+
+test "totals use the provided prices" {
+    provide { Prices.Fixed } {
+        assert total([Line.new("tea", 2)?, Line.new("mug", 1)?]) == 2_100
+    }
+}
+
+test "too many is refused" {
+    let refused = try { let _ = Line.new("tea", 1_001)?; false } catch { TooMany { qty } => qty == 1_001 }
+    assert refused
+}
+
+test "describes a paid line" {
+    let l = Line { sku: "tea", status: .Paid(7) }
+    assert describe(l) == "1 x tea (paid at 7)"
+}

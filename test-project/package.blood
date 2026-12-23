@@ -1,0 +1,7 @@
+/// A small, real Blood package for trying out the IDE plugin.
+Package {
+    name: "shop"
+    version: "0.1.0"
+    src: "src"
+    entry: "shop.main" // `blood run` starts this
+}

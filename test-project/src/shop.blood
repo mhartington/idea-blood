@@ -1,0 +1,57 @@
+/// A tiny shop: ordinary Blood code, to see how the plugin looks in practice.
+namespace shop
+
+const MAX_QTY: u64 = 1_000
+
+/// How a line has been paid for.
+@derive(Copy, Eq)
+pub enum Status {
+    Open
+    Paid { at: u64 }
+}
+
+pub struct Line {
+    pub sku: str
+    pub qty: u64 = 1
+    pub status: Status = Status.Open
+}
+
+pub struct TooMany { pub qty: u64 }
+
+/// Where prices come from. `Prices.Fixed` is used when nothing else is provided.
+pub service Prices default Prices.Fixed {
+    fn cents(sku: str) -> u64;
+}
+
+pub layer Prices.Fixed: Prices {
+    fn cents(sku: str) -> u64 { if sku == "tea" { 450 } else { 1_200 } }
+}
+
+pub fn Line.new(move sku: str, qty: u64) -> Line fails { TooMany } {
+    if qty > MAX_QTY { fail TooMany { qty } }
+    Line { sku, qty }
+}
+
+pub fn Line.total(l: Line) -> u64 needs { Prices } {
+    Prices.cents(l.sku) * l.qty
+}
+
+pub fn total(lines: Vec<Line>) -> u64 needs { Prices } {
+    let sum: u64 = 0
+    for l in lines { sum += l.total() }
+    sum
+}
+
+pub fn describe(l: Line) -> str {
+    let paid = match l.status {
+        .Open => "open"
+        .Paid(at) => "paid at $at"
+    }
+    "${l.qty} x ${l.sku} ($paid)"
+}
+
+pub fn main() needs { std.sys.Stdio, Prices } fails { std.sys.IoError } {
+    let lines: Vec<Line> = [Line { sku: "tea", qty: 2 }, Line { sku: "mug", status: .Paid(7) }]
+    for l in lines { std.sys.Stdio.write_out("${describe(l)}\n")? }
+    std.sys.Stdio.write_out("total: $$${total(lines) / 100}\n")?
+}

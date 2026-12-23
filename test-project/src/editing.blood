@@ -1,0 +1,46 @@
+/// Things to try by hand. Each comment says what to do and what should happen.
+/// These three lines are one doc comment:
+/// the arrow in the gutter should fold them together.
+namespace shop.editing
+
+// 1. Toggle comment: put the caret on the `let` line and press Cmd+/ (Ctrl+/). It gains `//`; again removes it.
+pub fn double(n: u64) -> u64 {
+    let result = n * 2
+    result
+}
+
+// 2. Brace matching: put the caret beside any bracket, including the `${` below. Its partner lights up.
+pub fn label(n: u64) -> str {
+    "double is ${double(n)}"
+}
+
+// 3. Enter: put the caret after the `{` of `if` and press Enter. The new line is indented one level further.
+pub fn clamp(n: u64) -> u64 {
+    if n > 100 { return 100 }
+    n
+}
+
+// 4. Folding: fold the function and the block string with the gutter arrows.
+pub fn help() -> str {
+    """
+    usage: shop
+      prints an order
+    """
+}
+
+// 5. Quotes: on the empty line below type `"`, `(` or `{`. The closing one appears. Inside `"`, type `${`.
+
+
+// 6. Language server (needs `blood` installed): hover over `double` below to see its signature, and
+//    Cmd+click (Ctrl+click) it to jump there. Change `3` to `"x"`: an error should appear.
+pub fn six() -> u64 { double(3) }
+
+// 7. New file: right-click `src` and choose New > Blood File. It should start with `namespace shop`.
+// 8. Colors: Settings > Editor > Color Scheme > Blood shows a preview, and every color can be changed.
+
+test "the editing samples are real Blood" {
+    assert label(4) == "double is 8"
+    assert clamp(500) == 100
+    assert six() == 6
+    assert help().starts_with("usage")
+}

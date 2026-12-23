@@ -1,0 +1,42 @@
+<idea-plugin>
+    <id>dev.mhartington.blood</id>
+    <name>Blood</name>
+    <vendor>Mike Hartington</vendor>
+    <description><![CDATA[
+        Language support for the <a href="https://github.com/anomalyco/blood">Blood</a> programming language:
+        syntax highlighting, brace and quote handling, folding, indentation, and diagnostics and navigation
+        through <code>blood lsp</code> when the toolchain is installed.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends optional="true" config-file="blood-lsp.xml">com.intellij.modules.lsp</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Blood"
+                  implementationClass="dev.mhartington.blood.BloodFileType"
+                  fieldName="INSTANCE"
+                  language="Blood"
+                  extensions="blood"/>
+        <lang.syntaxHighlighterFactory language="Blood"
+                                       implementationClass="dev.mhartington.blood.BloodSyntaxHighlighterFactory"/>
+        <colorSettingsPage implementation="dev.mhartington.blood.BloodColorSettingsPage"/>
+
+        <lang.parserDefinition language="Blood" implementationClass="dev.mhartington.blood.BloodParserDefinition"/>
+        <lang.foldingBuilder language="Blood" implementationClass="dev.mhartington.blood.BloodFoldingBuilder"/>
+
+        <lang.commenter language="Blood" implementationClass="dev.mhartington.blood.editor.BloodCommenter"/>
+        <lang.braceMatcher language="Blood" implementationClass="dev.mhartington.blood.editor.BloodBraceMatcher"/>
+        <lang.quoteHandler language="Blood" implementationClass="dev.mhartington.blood.editor.BloodQuoteHandler"/>
+        <typedHandler implementation="dev.mhartington.blood.editor.BloodInterpolationTypedHandler"/>
+        <lineIndentProvider implementation="dev.mhartington.blood.editor.BloodLineIndentProvider"/>
+
+        <internalFileTemplate name="Blood File"/>
+    </extensions>
+
+    <actions>
+        <action id="Blood.NewFile" class="dev.mhartington.blood.NewBloodFileAction">
+            <add-to-group group-id="NewGroup" anchor="after" relative-to-action="NewFile"/>
+        </action>
+    </actions>
+</idea-plugin>
