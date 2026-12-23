@@ -23,15 +23,6 @@
         early development, so its syntax may change between releases.</p>
         <p>This plugin isn't affiliated with or endorsed by the authors of Blood.</p>
     ]]></description>
-    <change-notes><![CDATA[
-        <p>First release:</p>
-        <ul>
-            <li>Syntax highlighting with configurable colors</li>
-            <li>Comment toggling, brace matching, auto-closing quotes, indentation and code folding</li>
-            <li><i>New | Blood File</i> action</li>
-            <li>Errors, hover information and navigation through <code>blood lsp</code></li>
-        </ul>
-    ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lang</depends>

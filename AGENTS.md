@@ -67,13 +67,14 @@ After a lexer change, run the tests with `BLOOD_CORPUS` set to a fresh clone. Va
 - [IntelliJ Platform Gradle Plugin](https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html)
 - [Plugin Verifier](https://github.com/JetBrains/intellij-plugin-verifier): run `./gradlew verifyPlugin` after using a new platform API. It checks the oldest and newest supported IDEs, set in `build.gradle.kts`; add an installed one with `-PverifyIde="/path/to/IntelliJ IDEA.app"`. The first run downloads the IDEs and takes several minutes.
 
-Releasing is described in `README.md`. Never commit or print signing keys or the Marketplace token, and publish only when asked.
+Releases go through `.github/workflows/release.yml`, described in `README.md`. Don't raise `version` in `gradle.properties` by hand or put change notes in `plugin.xml`: the workflow does the first, and the notes come from `CHANGELOG.md`. Never commit or print signing keys or the Marketplace token, and start a release only when asked.
 
 ## Before you finish
 
 1. `./gradlew test buildPlugin` passes, with a test for each behavior you changed.
 2. For anything visible, add or update a sample in `test-project/` (see its `AGENTS.md`).
-3. Say what you didn't check. Tests can't tell whether the plugin looks right in a running IDE.
+3. Add a line under **Unreleased** in `CHANGELOG.md` for anything a user would notice.
+4. Say what you didn't check. Tests can't tell whether the plugin looks right in a running IDE.
 
 ## Known gaps
 

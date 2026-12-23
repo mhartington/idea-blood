@@ -23,30 +23,26 @@ The plugin looks for `blood` on your `PATH`, then in the folders its installers 
 
 ## Releasing
 
-1. Change `version` in `build.gradle.kts` and `<change-notes>` in `plugin.xml`.
-2. Run `./gradlew test verifyPlugin`.
-3. Set these environment variables, and never commit their values:
+1. While you work, describe changes under **Unreleased** in [CHANGELOG.md](CHANGELOG.md).
+2. On GitHub, open *Actions > Release > Run workflow* and choose `patch`, `minor` or `major`. A dry run is the default: it does everything except publish and push.
+3. When the dry run passes, run it again with *dry run* off.
 
-   | Variable | Value |
-   |---|---|
-   | `CERTIFICATE_CHAIN` | The signing certificate chain |
-   | `PRIVATE_KEY` | The signing key |
-   | `PRIVATE_KEY_PASSWORD` | The key's password |
-   | `PUBLISH_TOKEN` | A JetBrains Marketplace token (not needed for the first release) |
+The workflow raises `version` in `gradle.properties`, dates the changelog section, runs the tests and the Plugin Verifier, signs, and publishes to JetBrains Marketplace. Only then does it push the version commit and tag, and create a GitHub release. JetBrains still reviews each version before it goes public.
 
-4. **First release:** run `./gradlew signPlugin` and upload the `-signed.zip` by hand. **After that:** run `./gradlew publishPlugin`.
+If publishing worked but the last step failed, don't run the workflow again: Marketplace refuses a version it already has. Raise the version and date the changelog by hand (`.github/scripts/bump-version.sh patch`, `./gradlew patchChangelog`), then commit, tag and push.
 
-Check that `signPlugin` isn't reported as `SKIPPED`: that means a variable was empty, and there is no signed ZIP.
+### Secrets
 
-To create the signing key once, outside the repository (it asks for a password):
+The workflow needs four repository secrets. With the signing key in `~/.blood-plugin-signing`, set them with the GitHub CLI; the last two ask for the value:
 
 ```sh
-mkdir -p -m 700 ~/.blood-plugin-signing
-openssl req -x509 -newkey rsa:4096 -days 3650 -subj "/CN=Mike Hartington" \
-  -keyout ~/.blood-plugin-signing/private.pem -out ~/.blood-plugin-signing/chain.crt
+gh secret set CERTIFICATE_CHAIN < ~/.blood-plugin-signing/chain.crt
+gh secret set PRIVATE_KEY < ~/.blood-plugin-signing/private.pem
+gh secret set PRIVATE_KEY_PASSWORD
+gh secret set PUBLISH_TOKEN
 ```
 
-Back up that folder and the password. More in [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html).
+`PUBLISH_TOKEN` comes from *My Tokens* in your JetBrains Marketplace profile. To replace the signing key, see [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html). Never commit any of these.
 
 ## License
 

@@ -1,3 +1,4 @@
+import org.jetbrains.changelog.Changelog
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
@@ -5,10 +6,11 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 plugins {
     kotlin("jvm") version "2.4.21"
     id("org.jetbrains.intellij.platform") version "2.20.1"
+    id("org.jetbrains.changelog") version "2.5.0"
 }
 
 group = "dev.mhartington"
-version = "0.1.0"
+// `version` is in gradle.properties, where the release workflow raises it.
 
 repositories {
     mavenCentral()
@@ -39,6 +41,10 @@ kotlin {
 intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
+        // This version's section of CHANGELOG.md.
+        changeNotes = version.map {
+            changelog.renderItem(changelog.get(it).withHeader(false).withEmptySections(false), Changelog.OutputType.HTML)
+        }
         ideaVersion {
             sinceBuild = "253"
             untilBuild = provider { null }
@@ -62,6 +68,11 @@ intellijPlatform {
     publishing {
         token = providers.environmentVariable("PUBLISH_TOKEN")
     }
+}
+
+changelog {
+    repositoryUrl = "https://github.com/mhartington/idea-blood"
+    groups.empty()
 }
 
 tasks.runIde {

@@ -7,3 +7,5 @@ out/
 # Signing material
 *.pem
 *.crt
+
+.DS_Store
