@@ -4,6 +4,10 @@ Write changes under **Unreleased** as you make them. The release workflow turns 
 
 ## [Unreleased]
 
+### Changed
+
+- Releases are now built and published automatically
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
